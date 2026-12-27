@@ -10,7 +10,7 @@ MATLAB programs for the simulations (Section 4, Appendix B) and the two real-dat
 ## Data
 
 * Simulations use simulated data only.
-* The Kenya malaria data (`kenyaPengLiu.csv`) are **not** distributed with this code. Put your own copy in the working folder to run `03_sec5_kenya_malaria_data/kenya_analysis.m`.
+* The Kenya malaria data (`kenya_malaria.csv`) are **not** distributed with this code. Put your own copy in the working folder to run `03_sec5_kenya_malaria_data/kenya_analysis.m`.
 * The SOLVD Treatment Trial data (BioLINCC) are **not** distributed and must stay with the approved investigator. The programs in `04_sec6_solvd_treatment_trial` read the SAS/CSV files from a folder you name and write aggregate results only (coefficients, standard errors, p-values, counts).
 
 ## Requirements

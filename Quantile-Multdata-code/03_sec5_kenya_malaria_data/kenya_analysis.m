@@ -1,7 +1,7 @@
 % PAPER: Cluster-Robust Inference on the Quantile Regression Process for Multivariate Failure Times (Li, Liu, Zhang, Zhou)
 % SECTION: 5 Kenya malaria data
 % PRODUCES: Table 5, Figures 3 and 4
-% DATA: kenyaPengLiu.csv is NOT distributed with this code. Put your own copy in the current folder. Columns used: household, id, lgbpd, bite_tot, exp14, age, sex, censor1, time.
+% DATA: kenya_malaria.csv is NOT distributed with this code. Put your own copy in the current folder. Columns used: household, id, lgbpd, bite_tot, exp14, age, sex, censor1, time.
 %
 function kenya_analysis(task, a, b)
 % Kenya parasitemia data: marginal quantile regression with household as cluster (MATLAB port of the Python scripts).
@@ -10,7 +10,7 @@ function kenya_analysis(task, a, b)
 %                                          saves kboot_<scheme>_<b>.mat in ./kenya_results
 %   kenya_analysis('summary')              point estimates + SEs at tau = 0.25/0.50/0.75, simultaneous critical values
 %                                          (tau in [0.20, 0.85]), constant-effect p-values; writes kenya_quantile_table.csv
-% Needs kenyaPengLiu.csv (columns household, id, lgbpd, bite_tot, exp14, age, sex, censor1, time, ...) in the current folder.
+% Needs kenya_malaria.csv (columns household, id, lgbpd, bite_tot, exp14, age, sex, censor1, time, ...) in the current folder.
 % BITE definition: set the variable BITE_DEF below to 'tot' (BITE_TOT^(1/4), Liu et al. 2022) or 'exp14' (EXP14^(1/4)).
 BITE_DEF = 'exp14';
 GRID = round((0:0.01:0.85)', 10);
@@ -19,7 +19,7 @@ SEED = 20261024;
 A = archive_start('kenya');            % persistent archive folder: resampling replicates, tables, figures, console log
 cleanupObj = onCleanup(@archive_stop);
 
-d = readtable('kenyaPengLiu.csv');
+d = readtable('kenya_malaria.csv');
 d.Properties.VariableNames = lower(d.Properties.VariableNames);
 d = sortrows(d, {'household', 'id'});
 if strcmp(BITE_DEF, 'tot'), bite = d.bite_tot .^ 0.25; else, bite = d.exp14 .^ 0.25; end
