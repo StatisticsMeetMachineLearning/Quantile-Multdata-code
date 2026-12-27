@@ -1,4 +1,4 @@
-% PAPER: Marginal Quantile Regression for Clustered Multivariate Failure Times (Li, Liu, Zhang, Zhou)
+% PAPER: Cluster-Robust Inference on the Quantile Regression Process for Multivariate Failure Times (Li, Liu, Zhang, Zhou)
 % SECTION: 4.1 Accuracy of the estimates and coverage of the intervals
 % PRODUCES: Table 1
 % NEEDS: cqr_fit_path.m (same folder), Optimization Toolbox, Parallel Computing Toolbox (optional). Simulated data only.
@@ -9,19 +9,18 @@ function T = sim_first(R, Bmult, seed, outdir, mode)
 %   T = sim_first(R, Bmult, seed, outdir)
 %
 %   R      number of Monte Carlo samples per sample size           (default 500)
-%   Bmult  number of multiplier draws per scheme (n = 200 only)    (default 100)
+%   Bmult  number of multiplier draws per scheme                   (default 100)
 %   seed   integer; sample r of sample size n uses its own stream, so the results do not depend on the number of workers (default 1)
 %   outdir output folder                                           (default 'first_design_results')
-%   mode   'both' (default: n = 200 with inference, n = 400 point estimation only) or 'n400inf' (n = 400 with inference, same samples as before;
+%   mode   'both' (default: n = 200 and n = 400, both with inference) or 'n400inf' (n = 400 only;
 %          use a new outdir, e.g. sim_first(500, 100, 1, 'first_design_n400inf', 'n400inf'))
 %
 % Design (log failure times, l = 1, 2):
 %   D_i ~ Bernoulli(0.5);  log T_il = 0.5 D_i + 0.35 I(l=2) + 0.70 eps_il,  (eps_i1, eps_i2) standard bivariate normal, correlation 0.60
 %   log C_il = 0.85 + 0.15 D_i + 0.90 V_il,  (V_i1, V_i2) standard bivariate normal, correlation 0.35   (censoring rate about 33%)
 %   Z_il = (1, D_i, I(l=2))',  beta0(tau) = (0.70 Phi^{-1}(tau), 0.50, 0.35)'.
-% Grid: tau = 0, 0.025, ..., 0.70 (0.25, 0.50 and 0.70 are grid points).  Results at tau = 0.25, 0.50, 0.70.
-% n = 200 : point estimation and inference (cluster multiplier and member-wise multiplier, R samples, Bmult draws each, same samples).
-% n = 400 : point estimation only (same R).
+% Grid: tau = 0, 0.025, ..., 0.75.  Results at tau = 0.25, 0.50, 0.75.
+% n = 200 and 400 : point estimation and inference (cluster multiplier and member-wise multiplier, R samples, Bmult draws each, same samples).
 % Wald intervals: estimate +/- 1.96 * multiplier standard error.
 %
 % Output: <outdir>/first_design_n200.mat, first_design_n400.mat (all replicates, with the computing time of every sample), first_design_summary.csv,
@@ -44,8 +43,8 @@ addpath(here);
 if isempty(which('cqr_fit_path'))
     error('cqr_fit_path.m not found. Copy sim_first.m into the folder that contains cqr_fit_path.m and run it from there.');
 end
-grid = round((0:0.025:0.70)', 10);
-TAUS = [0.25 0.50 0.70];
+grid = round((0:0.025:0.75)', 10);
+TAUS = [0.25 0.50 0.75];
 tidx = arrayfun(@(t) find(abs(grid - t) < 1e-9, 1), TAUS);
 usePar = license('test', 'Distrib_Computing_Toolbox') && ~isempty(ver('parallel'));
 if usePar
@@ -62,7 +61,7 @@ if ~usePar
     fprintf('Serial mode (no parallel pool).\n');
 end
 
-configs = [200 1; 400 0];                 % [n, do inference]
+configs = [200 1; 400 1];                 % [n, do inference]
 if strcmpi(mode, 'n400inf'), configs = [400 1]; end
 rows = {};  timeRows = cell(0, 6);
 for c = 1:size(configs, 1)

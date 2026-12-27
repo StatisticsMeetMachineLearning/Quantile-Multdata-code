@@ -1,4 +1,4 @@
-% PAPER: Marginal Quantile Regression for Clustered Multivariate Failure Times (Li, Liu, Zhang, Zhou)
+% PAPER: Cluster-Robust Inference on the Quantile Regression Process for Multivariate Failure Times (Li, Liu, Zhang, Zhou)
 % SECTION: 5 Kenya malaria data
 % PRODUCES: Table 5, Figures 3 and 4
 % DATA: kenyaPengLiu.csv is NOT distributed with this code. Put your own copy in the current folder. Columns used: household, id, lgbpd, bite_tot, exp14, age, sex, censor1, time.
@@ -9,7 +9,7 @@ function kenya_analysis(task, a, b)
 %                                          schemes: cluster multiplier, member-wise multiplier, household bootstrap;
 %                                          saves kboot_<scheme>_<b>.mat in ./kenya_results
 %   kenya_analysis('summary')              point estimates + SEs at tau = 0.25/0.50/0.75, simultaneous critical values
-%                                          (tau in [0.20, 0.80]), constant-effect p-values; writes kenya_quantile_table.csv
+%                                          (tau in [0.20, 0.85]), constant-effect p-values; writes kenya_quantile_table.csv
 % Needs kenyaPengLiu.csv (columns household, id, lgbpd, bite_tot, exp14, age, sex, censor1, time, ...) in the current folder.
 % BITE definition: set the variable BITE_DEF below to 'tot' (BITE_TOT^(1/4), Liu et al. 2022) or 'exp14' (EXP14^(1/4)).
 BITE_DEF = 'exp14';
@@ -80,7 +80,7 @@ switch task
             pconst(j) = mean(star >= obs);
             fprintf('%-14s simultaneous 95%% critical value %.2f ; constant-effect p-value %.3f\n', LABELS{j}, crit(j), pconst(j));
         end
-        % ---- Figure 1: coefficient paths with pointwise and simultaneous 95% bands (tau in [0.20,0.80]) ----
+        % ---- Figure 1: coefficient paths with pointwise and simultaneous 95% bands (tau in [0.20,0.85]) ----
         f1 = figure('Position', [100 100 900 620]);
         for j = 2:p
             subplot(2, 2, j - 1);  x = GRID(kidx);  bj = est(kidx, j);  sj = se.cluster(kidx, j);
@@ -98,7 +98,7 @@ switch task
             subplot(1, 4, j - 1);  hold on;
             plot(GRID(kidx), se.cluster(kidx, j), '-', 'Color', [0.00 0.20 0.55], 'LineWidth', 1.8);
             plot(GRID(kidx), se.margin(kidx, j), '--', 'Color', [0.85 0.15 0.10], 'LineWidth', 1.8);
-            plot(GRID(kidx), se.household_boot(kidx, j), ':', 'Color', [0 0 0], 'LineWidth', 2.2);
+            plot(GRID(kidx), se.household_boot(kidx, j), '-.', 'Color', [0.18 0.55 0.34], 'LineWidth', 1.8);
             title(LABELS{j});  xlabel('\tau');
             if j == 2, ylabel('standard error'); legend({'cluster multiplier', 'member-wise multiplier', 'household bootstrap'}, 'FontSize', 7); end
         end

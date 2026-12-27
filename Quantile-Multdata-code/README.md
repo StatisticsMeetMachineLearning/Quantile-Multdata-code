@@ -1,6 +1,6 @@
 # Quantile Multdata code
 
-**Marginal Quantile Regression for Clustered Multivariate Failure Times**
+**Cluster-Robust Inference on the Quantile Regression Process for Multivariate Failure Times**
 Zhiyang Li, Peng Liu, Shiyi Zhang, Yong Zhou
 
 Contact: Peng Liu, Loughborough University, p.liu4@lboro.ac.uk
@@ -26,8 +26,8 @@ Every folder is self-contained: copy the whole folder, open MATLAB in it and cal
 | `01_sec4.1_first_design` | `sim_first.m` | Section 4.1, Table 1 |
 | `02_sec4.2_two_member_and_nested_designs` | `sim_42_075d.m` (22 settings, chunked), `sim_42_075.m` (first 17 settings, parallel), `launch42.m`, `launch_extra.m` | Section 4.2, Tables 2 and 3, Figure 1 |
 | `03_sec5_kenya_malaria_data` | `kenya_analysis.m` | Section 5, Table 5, Figures 3 and 4 |
-| `04_sec6_solvd_treatment_trial` | `solvd_analysis.m` (estimation, multiplier and bootstrap inference), `run_solvd_final.m`, `run_solvd_study.m`, `run_solvd_extra.m`, `run_s3.m`, `solvd_cox_compare.m`, `compare_km_solvd.m`, `check_solvd_censoring.m`, `check_solvd_censoring_W.m`, `solvd_plot_figs.m` | Section 6, Table 6, Figures 5 to 7 |
-| `05_appendix_B_additional_simulations` | `sim_unified.m`, `run_everything.m`, `run_remaining.m`, `run_final_extra.m`, and `further_studies_A-H_and_Yu-Xiang-Jeong/` | Section 4.2 (SOLVD-calibrated design, Table 4, Figure 2) and Appendix B, Tables 4 and 7 to 27 |
+| `04_sec6_solvd_treatment_trial` | `solvd_analysis.m` (estimation, multiplier and bootstrap inference), `run_solvd_final.m`, `run_solvd_study.m`, `run_solvd_extra.m`, `run_s3.m`, `solvd_cox_compare.m`, `compare_km_solvd.m`, `check_solvd_censoring.m`, `check_solvd_censoring_W.m`, `solvd_plot_figs.m` | Section 6, Table 6, Figure 5 |
+| `05_appendix_B_additional_simulations` | `sim_unified.m`, `run_everything.m`, `run_remaining.m`, `run_final_extra.m`, `sim_new_all.m`, and `further_studies_A-H_and_Yu-Xiang-Jeong/` | Section 4.2 (SOLVD-calibrated design, Table 4, Figure 2) and Appendix B, Tables 4 and 7 to 27 |
 | `99_earlier_versions_and_superseded_programs` | earlier engines and launchers, kept for completeness | none directly |
 
 ### Which program produces which table
@@ -38,13 +38,13 @@ Every folder is self-contained: copy the whole folder, open MATLAB in it and cal
 | Tables 2, 3; Figure 1 | `sim_42_075d` (settings 1 to 13 two-member, 14 to 22 nested) |
 | Table 4, Figure 2 (SOLVD-calibrated design) | `run_remaining` (block `solvd`) |
 | Table 5, Figures 3 and 4 | `kenya_analysis` |
-| Table 6, Figures 5 to 7 | `solvd_analysis`, `run_solvd_final`, `solvd_plot_figs` |
-| Table 7 (heteroscedastic errors) | `sim_unified` (block `hetero`) |
+| Table 6, Figure 5 | `solvd_analysis`, `run_solvd_final`, `solvd_plot_figs` |
+| Table 7 (heteroscedastic errors) | `sim_new_all` (part `hetero`) |
 | Table 8 (varying slope, rounded times) | `sim_42_075d` |
 | Figures 6 to 8 (diagnostics) | `run_remaining` (block `figdata`) |
 | Tables 9, 12, 13 (censoring mechanism, number and size of clusters) | `sim_unified` (block `robust`) |
 | Table 10 (sample size) | `run_remaining` (block `scaling`) |
-| Table 11, Figure 10 (grid step) | `99_.../run_extra_suite` (part 2) with `sim_extra` |
+| Table 11 (grid step) | `99_.../run_extra_suite` (part 2) with `sim_extra` |
 | Tables 14, 15 (frailty, unequal sizes) | `sim_unified` (block `frailty`); `run_final_extra` (part A) for n = 400 |
 | Tables 16 to 21 (larger clusters, constant-effect test, heavy censoring, Clayton copula, misspecified model, informative size) | `sim_unified` (block `common`) |
 | Tables 22, 23 (marginal Cox model) | `run_remaining` (block `coxvary`) |
@@ -59,7 +59,7 @@ Every folder is self-contained: copy the whole folder, open MATLAB in it and cal
 * Large simulations are restartable: finished chunks are kept and skipped when you start the same command again.
 * Nested designs of Table 3 are split into chunks of replicates, one MATLAB process per chunk (`launch42.m`, `launch_extra.m`). Concatenate the chunk files of a setting before you summarize.
 * SOLVD: `solvd_analysis('C:\path\to\ClinTrials')`, with the folder that holds `sep_lad2` and `sef_lad2`. `solvd_analysis('synthetic')` tests the pipeline on fake data.
-* Kenya: `kenya_analysis('boot', 0, 1000)` then `kenya_analysis('summary')`.
+* Kenya: `kenya_analysis('boot', 0, 200)` then `kenya_analysis('summary')`.
 
 ## Changes made when this repository was assembled
 

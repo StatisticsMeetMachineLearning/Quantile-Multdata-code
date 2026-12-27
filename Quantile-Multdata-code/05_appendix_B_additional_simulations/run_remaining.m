@@ -1,6 +1,6 @@
-% PAPER: Marginal Quantile Regression for Clustered Multivariate Failure Times (Li, Liu, Zhang, Zhou)
+% PAPER: Cluster-Robust Inference on the Quantile Regression Process for Multivariate Failure Times (Li, Liu, Zhang, Zhou)
 % SECTION: Appendix B
-% PRODUCES: Yin-Cai comparison (Tables 24-26), marginal Cox / Weibull AFT comparison (Tables 22-23), sample-size scaling (Table 10), small n (Table 13), figure data (Figures 6-8), SOLVD-calibrated design (Table 4, Figure 2)
+% PRODUCES: Yin-Cai comparison (Tables 24-26), marginal Cox / Weibull AFT comparison (Tables 22-23), sample-size scaling (Table 10), figure data (Figures 6-8), SOLVD-calibrated design (Table 4, Figure 2)
 % Simulated data only. Edit nothing: the program changes into its own folder.
 %
 % One command:  run_remaining

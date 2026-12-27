@@ -5,7 +5,7 @@ function A = run_extra_suite(scale)
 %
 % Part 1  sample-size scaling, worst case (rho_y = 0.9, rho_x = 1), n = 100, 200, 400:
 %         cluster multiplier vs member-wise multiplier vs cluster bootstrap (all three variance estimators).
-% Part 2  grid step: same data, step 0.05 vs 0.01, point estimates only, for (rho_y,rho_x) = (0,0) and (0.9,1).
+% Part 2  grid step: same data, step 0.025 vs 0.01, point estimates only, for (rho_y,rho_x) = (0,0) and (0.9,1).
 %         Tells whether the small positive bias of the slope is a Riemann-sum (grid) effect.
 % Part 3  nested design (rho = 0.9, 50% censoring, n = 2500) with the cluster bootstrap added.
 % Set USE_PAR = true below if you have the Parallel Computing Toolbox (jobs are independent).
@@ -26,7 +26,7 @@ for n = [100 200 400]
 end
 for rr = [0 0.9]
     rx = double(rr > 0);
-    for st = [0.05 0.01]
+    for st = [0.025 0.01]
         jobs(end+1, :) = {'grid', rr, rx, 200, R_STEP, 0, 0, st};
     end
 end
@@ -75,11 +75,11 @@ Tp = T(T.step > 0 & isnan(T.ASE_cluster), :);
 if height(Tp) > 0
     key = regexprep(Tp.config, '_st.*$', '');  cf = unique(key, 'stable');  fh = figure('Position', [100 100 560 380]);  hold on;
     for i = 1:numel(cf)
-        r = sortrows(Tp(strcmp(key, cf{i}) & Tp.tau == 0.5, :), 'step', 'descend');   % step 0.05 first, then 0.01
+        r = sortrows(Tp(strcmp(key, cf{i}) & Tp.tau == 0.5, :), 'step', 'descend');   % step 0.025 first, then 0.01
         errorbar(i + 0.12*(0:height(r)-1) - 0.06*(height(r)-1), r.bias, 1.96*r.bias_mcse, 'o', 'LineWidth', 1.2);
     end
     xticks(1:numel(cf));  xticklabels(strrep(cf, '_', '\_'));  xtickangle(30);  yline(0, 'k--');  ylabel('bias of slope at \tau = 0.5 (\pm1.96 MC s.e.)');
-    title('Bias by grid step (same data): left point step 0.05, right point step 0.01');  box on;
+    title('Bias by grid step (same data): left point step 0.025, right point step 0.01');  box on;
     save_fig(fh, fullfile(A, 'fig_step'));
 end
 fprintf('Results archived in %s\n', A);

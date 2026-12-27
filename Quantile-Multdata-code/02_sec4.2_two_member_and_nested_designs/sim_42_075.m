@@ -1,4 +1,4 @@
-% PAPER: Marginal Quantile Regression for Clustered Multivariate Failure Times (Li, Liu, Zhang, Zhou)
+% PAPER: Cluster-Robust Inference on the Quantile Regression Process for Multivariate Failure Times (Li, Liu, Zhang, Zhou)
 % SECTION: 4.2 Dependence within clusters and the two multiplier schemes
 % PRODUCES: Tables 2 and 3 (first 17 settings; parallel, non-chunked version of sim_42_075d.m)
 % Simulated data only.

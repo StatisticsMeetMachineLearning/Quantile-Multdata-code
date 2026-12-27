@@ -1,4 +1,4 @@
-% PAPER: Marginal Quantile Regression for Clustered Multivariate Failure Times (Li, Liu, Zhang, Zhou)
+% PAPER: Cluster-Robust Inference on the Quantile Regression Process for Multivariate Failure Times (Li, Liu, Zhang, Zhou)
 % SECTION: 6 SOLVD Treatment Trial data
 % PRODUCES: Tables 6 and the coefficients behind Figures 5-7
 % DATA: the SOLVD Treatment Trial data (BioLINCC, RMDA request 18202) are NOT distributed with this code and must stay on the approved investigator's computer. Only aggregate output is written.
@@ -25,9 +25,9 @@ function out = solvd_analysis(dataDir, varargin)
 p = inputParser;
 addParameter(p, 'B', 500);                 % multiplier draws per scheme
 addParameter(p, 'Bboot', 0);               % cluster-bootstrap resamples (0 = skip)
-addParameter(p, 'step', 0.05);             % tau grid step
+addParameter(p, 'step', 0.01);             % tau grid step
 addParameter(p, 'taumax', 0.30);           % deaths are ~40%, so tau must stay below this
-addParameter(p, 'report', [0.10 0.25]);    % tau values reported in the table
+addParameter(p, 'report', [0.10 0.20 0.30]); % tau values reported in the table
 addParameter(p, 'win', [0.10 0.30]);       % tau window for simultaneous bands and constancy test
 addParameter(p, 'covs', {'age', 'ef'});    % any of age, ef, sex, nyha, na (sodium)
 addParameter(p, 'center', false);          % add clinic indicators (sensitivity analysis)

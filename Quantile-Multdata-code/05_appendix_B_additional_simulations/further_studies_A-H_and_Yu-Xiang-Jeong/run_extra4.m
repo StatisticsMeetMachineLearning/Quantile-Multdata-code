@@ -1,4 +1,4 @@
-% PAPER: Marginal Quantile Regression for Clustered Multivariate Failure Times (Li, Liu, Zhang, Zhou)
+% PAPER: Cluster-Robust Inference on the Quantile Regression Process for Multivariate Failure Times (Li, Liu, Zhang, Zhou)
 % SECTION: Appendix B.3-B.4
 % PRODUCES: studies A larger clusters (Table 16), B constant-effect test (Table 17), C misspecified model (Table 20), D informative cluster size (Table 21), E heavy censoring (Table 18), F Clayton copula (Table 19), G marginal Cox vs quantile model (Tables 22-23), H computing time
 % Simulated data only.
