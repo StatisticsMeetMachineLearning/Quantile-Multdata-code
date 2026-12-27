@@ -15,7 +15,7 @@ MATLAB programs for the simulations (Section 4, Appendix B) and the two real-dat
 
 ## Requirements
 
-MATLAB R2022a or later, Optimization Toolbox (`linprog`). Parallel Computing Toolbox is used by the large simulations (they also run without it, more slowly). `check_solvd_censoring*.m` and `solvd_cox_compare.m` need the Statistics and Machine Learning Toolbox (`coxphfit`).
+MATLAB R2022a or later, Optimization Toolbox (`linprog`). Parallel Computing Toolbox is used by the large simulations (they also run without it, more slowly). `check_solvd_censoring.m` needs the Statistics and Machine Learning Toolbox (`coxphfit`).
 Every folder is self-contained: copy the whole folder, open MATLAB in it and call the programs below.
 `cqr_fit_path.m` (sequential linear programming on the quantile grid, Section 3.3) is repeated in each folder; the copy in folder 02 is a later, shorter version than the others.
 
@@ -26,7 +26,7 @@ Every folder is self-contained: copy the whole folder, open MATLAB in it and cal
 | `01_sec4.1_first_design` | `sim_first.m` | Section 4.1, Table 1 |
 | `02_sec4.2_two_member_and_nested_designs` | `sim_42_075d.m` (22 settings, chunked), `sim_42_075.m` (functions used by it) | Section 4.2, Tables 2 and 3, Figure 1 |
 | `03_sec5_kenya_malaria_data` | `kenya_analysis.m` | Section 5, Table 5, Figures 3 and 4 |
-| `04_sec6_solvd_treatment_trial` | `solvd_analysis.m` (estimation, multiplier and bootstrap inference), `run_solvd_final.m`, `run_solvd_study.m`, `run_solvd_extra.m`, `run_s3.m`, `solvd_cox_compare.m`, `compare_km_solvd.m`, `check_solvd_censoring.m`, `check_solvd_censoring_W.m`, `solvd_plot_figs.m` | Section 6, Table 6, Figure 5 |
+| `04_sec6_solvd_treatment_trial` | `solvd_analysis.m` (estimation, multiplier and bootstrap inference), `run_solvd_final.m`, `solvd_plot_figs.m`, `check_solvd_censoring.m` | Section 6, Table 6, Figure 5 |
 | `05_appendix_B_additional_simulations` | `sim_unified.m`, `run_everything.m`, `run_remaining.m`, `run_final_extra.m`, `sim_new_all.m`, `run_extra_suite.m`, `sim_extra.m`, `make_figures.m`, and `further_studies_A-H_and_Yu-Xiang-Jeong/` | Section 4.2 (SOLVD-calibrated design, Table 4, Figure 2) and Appendix B, Tables 4 and 7 to 27 |
 
 ### Which program produces which table

@@ -67,23 +67,6 @@ for j = 1:size(X,2)
 end
 fprintf('joint likelihood-ratio test: chi2 = %.2f on %d df, p = %.4f\n', lr, size(X,2), pLR);
 
-% Same model for censorings before the last 10% of follow-up only
-% (later ones are administrative end of follow-up; earlier ones are losses to follow-up)
-early = cens & ~(t >= 0.9*tmax);
-if sum(early) >= 10
-    [b2, logl2, ~, st2] = coxphfit(X, t, 'Censoring', ~early);
-    [~, logl02]         = coxphfit(zeros(numel(t),1), t, 'Censoring', ~early);
-    lr2  = 2*(logl2 - logl02);
-    pLR2 = 1 - chi2cdf(lr2, size(X,2));
-    fprintf('\nCox model for censoring before the last 10%% of follow-up (%d censorings)\n', sum(early));
-    fprintf('%-10s %9s %9s %9s\n', 'var', 'coef', 'se', 'p');
-    for j = 1:size(X,2)
-        fprintf('%-10s %9.4f %9.4f %9.4f\n', names{j}, b2(j), st2.se(j), st2.p(j));
-    end
-    fprintf('joint likelihood-ratio test: chi2 = %.2f on %d df, p = %.4f\n', lr2, size(X,2), pLR2);
-else
-    fprintf('\nFewer than 10 censorings before the last 10%% of follow-up: second model skipped.\n');
-end
 end
 
 function z = zs(v)
