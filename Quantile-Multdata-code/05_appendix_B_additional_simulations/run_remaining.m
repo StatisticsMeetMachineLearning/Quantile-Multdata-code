@@ -556,7 +556,8 @@ cid = [(1:n)'; (1:n)'];
 end
 
 function c0 = calibrate_c0(scen, target)
-n = 20000;                                   % clusters of two members: 40,000 members  rng(99, 'twister');  st = rng;
+% 20,000 clusters of two members, that is, 40,000 members
+n = 20000;  rng(99, 'twister');  st = rng;
 f = @(c) cens_at(c, scen, n, st) - target;
 c0 = fzero(f, [-4 6]);
 end

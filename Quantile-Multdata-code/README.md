@@ -15,7 +15,7 @@ MATLAB programs for the simulations (Section 4, Appendix B) and the two real-dat
 
 ## Requirements
 
-MATLAB R2022a or later, Optimization Toolbox (`linprog`). Parallel Computing Toolbox is used by the large simulations (they also run without it, more slowly). `check_solvd_censoring.m` needs the Statistics and Machine Learning Toolbox (`coxphfit`).
+MATLAB R2022a or later, Optimization Toolbox (`linprog`). Parallel Computing Toolbox is used by the large simulations (they also run without it, more slowly). `check_solvd_censoring.m`, `run_remaining.m` and `run_final_extra.m` need the Statistics and Machine Learning Toolbox (`coxphfit`).
 Every folder is self-contained: copy the whole folder, open MATLAB in it and call the programs below.
 `cqr_fit_path.m` (sequential linear programming on the quantile grid, Section 3.3) is repeated in each folder; the copy in folder 02 is a later, shorter version than the others.
 
