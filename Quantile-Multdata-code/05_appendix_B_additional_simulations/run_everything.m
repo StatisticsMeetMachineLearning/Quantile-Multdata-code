@@ -10,8 +10,10 @@
 cd(fileparts(mfilename('fullpath')));
 out = 'unified_results';
 if ~exist(out, 'dir'), mkdir(out); end
-if ~exist(fullfile(out, 'truth_misspec.mat'), 'file')
+if ~exist(fullfile(out, 'truth4_misspec.mat'), 'file')
     sim_unified('truth', 1, 1, 1, out);
+    old = fullfile(out, 'common_raw.mat');          % results computed with earlier pseudo-true values: keep them aside and rerun
+    if exist(old, 'file'), movefile(old, fullfile(out, 'common_raw_old.mat')); end
 end
 blocks = {'hetero', 'nonnormal', 'robust', 'frailty', 'common', 'main'};   % short ones first
 for i = 1:numel(blocks)

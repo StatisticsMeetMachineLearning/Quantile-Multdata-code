@@ -29,7 +29,7 @@ function run_yincai2(nw, R, B, tag, part, nparts)
 if nargin < 1 || isempty(nw), nw = 12; end
 if nargin < 2 || isempty(R),  R  = 500; end
 if nargin < 3 || isempty(B),  B  = 100; end
-if nargin < 4 || isempty(tag), tag = 'final2'; end
+if nargin < 4 || isempty(tag), tag = 'm40k'; end
 if nargin < 5 || isempty(part), part = 1; end
 if nargin < 6 || isempty(nparts), nparts = 1; end
 n = 200;
@@ -133,7 +133,7 @@ cid = [(1:n)'; (1:n)'];
 end
 
 function c0 = calibrate_c0(scen, target)
-n = 40000;  rng(99, 'twister');  st = rng;
+n = 20000;                                   % clusters of two members: 40,000 members  rng(99, 'twister');  st = rng;
 f = @(c) cens_at(c, scen, n, st) - target;
 c0 = fzero(f, [-4 6]);
 end

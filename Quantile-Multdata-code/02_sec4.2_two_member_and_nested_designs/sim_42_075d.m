@@ -1,7 +1,7 @@
 % PAPER: Cluster-Robust Inference on the Quantile Regression Process for Multivariate Failure Times (Li, Liu, Zhang, Zhou)
 % SECTION: 4.2 Dependence within clusters and the two multiplier schemes
 % PRODUCES: Tables 2 and 3, Figure 1 (22 settings: 13 two-member, 9 nested; tau grid up to 0.75)
-% Chunked, restartable version (settings 1-22); use launch_extra.m / launch42.m to run chunks in separate MATLAB processes. Simulated data only.
+% Chunked, restartable version (settings 1-22); use the arguments cfgIdx, r0, r1 to run chunks in separate MATLAB processes. Simulated data only.
 %
 function T = sim_42_075d(part, R2, Rn, Bmult, seed, outdir, cfgIdx, r0, r1)
 % sim_42_075d = sim_42_075c plus settings 18-22 (nested rho 0.3 x {35,50,65}% and rho 0.6 x {35,65}%); cfgIdx indexes the list of 22 (use part 'all')

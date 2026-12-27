@@ -40,7 +40,7 @@ ycrows = {};
 for s = 1:numel(scens)
     sc = scens{s};  c0 = calibrate_c0(sc, 0.35);
     fprintf('\n=== [1 yc] scenario %s (c0 = %.3f): 500 samples, B = %d ===\n', sc, c0, B);
-    res = run_chunks(['yc_' sc], 500, @(r) yc_rep(sc, s, r, c0, B, 200, step), outdir, nw, @(rs) yc_show(rs, sc));
+    res = run_chunks(['yc40k_' sc], 500, @(r) yc_rep(sc, s, r, c0, B, 200, step), outdir, nw, @(rs) yc_show(rs, sc));
     ycrows = [ycrows; yc_summary(res, sc)];   %#ok<AGROW>
     Tyc = cell2table(ycrows, 'VariableNames', {'scenario', 'method', 'tau', 'coef', 'truth', 'nrep', 'bias', 'ESD', 'SE_over_ESD', 'CP'});
     writetable(Tyc, fullfile(outdir, 'yc_summary.csv'));
@@ -115,9 +115,9 @@ end
 %% ================= 7. More covariates: D and four member-level covariates (six coefficients) =================
 fprintf('\n=== [7 multi] n = 200 clusters of two members, five covariates, 500 samples, B = %d ===\n', B);
 cm = calib(@(nn, c) gen_multi(nn, c), 0.30);
-trM = [0.7 * z(grid7), repmat([0.5 0.3 0.2 -0.2 0.1], numel(grid7), 1)];
-res = run_chunks('multi', 500, @(r) gen_rep(@(nn) gen_multi(nn, cm), 200, grid7, B, 0, 1100, r), outdir, nw, @(rs) scal_show(rs, grid7, trM, 2));
-mrows = scal_summary(res, 'five_covariates_n200', 200, grid7, trM, 2:6, {'D', 'X1', 'X2', 'X3', 'X4'}, [0.25 0.5]);
+trM = [0.7 * z(grid5), repmat([0.5 0.3 0.2 -0.2 0.1], numel(grid5), 1)];
+res = run_chunks('multi_grid05', 500, @(r) gen_rep(@(nn) gen_multi(nn, cm), 200, grid5, B, 0, 1100, r), outdir, nw, @(rs) scal_show(rs, grid5, trM, 2));
+mrows = scal_summary(res, 'five_covariates_n200', 200, grid5, trM, 2:6, {'D', 'X1', 'X2', 'X3', 'X4'}, [0.25 0.5]);
 writetable(cell2table(mrows, 'VariableNames', scal_names()), fullfile(outdir, 'multi_summary.csv'));
 fprintf('  elapsed %.1f h\n', toc(T0) / 3600);
 
@@ -556,7 +556,7 @@ cid = [(1:n)'; (1:n)'];
 end
 
 function c0 = calibrate_c0(scen, target)
-n = 40000;  rng(99, 'twister');  st = rng;
+n = 20000;                                   % clusters of two members: 40,000 members  rng(99, 'twister');  st = rng;
 f = @(c) cens_at(c, scen, n, st) - target;
 c0 = fzero(f, [-4 6]);
 end

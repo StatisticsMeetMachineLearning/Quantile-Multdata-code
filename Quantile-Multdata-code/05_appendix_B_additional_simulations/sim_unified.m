@@ -280,8 +280,8 @@ switch block
             c0k = calib(@(nn, c) gen_common(nn, 2, 0, c, 'clayton', kt, 0, 0, 0), 0.35);
             jobs(end+1) = mk(sprintf('common_clayton_k%g', kt), 200, @(nn) gen_common(nn, 2, 0, c0k, 'clayton', kt, 0, 0, 0), 0.5, [2 3], cn, tr(0), [0.25 0.5], 0.1, 0.5, B, 1e9);   %#ok<AGROW>
         end
-        % misspecified model: pseudo-true values from a sample of 200,000 clusters (run sim_unified('truth') first)
-        tm = load_truth(outdir, 'truth_misspec.mat');
+        % misspecified model: pseudo-true values from four samples of 50,000 clusters (run sim_unified('truth') first)
+        tm = load_truth(outdir, 'truth4_misspec.mat');
         c0m = calib(@(nn, c) gen_common(nn, 2, 0, c, 'gauss', 0, 1, 0, 0), 0.35);
         for n = [200 400]
             jobs(end+1) = mk(sprintf('common_misspec_n%d', n), n, @(nn) gen_common(nn, 2, 0, c0m, 'gauss', 0, 1, 0, 0), 0.5, [2 3], cn, @(g) tm.truth, [0.25 0.5], 0.1, 0.5, B, 1e9);   %#ok<AGROW>
@@ -290,7 +290,7 @@ switch block
         for sc = [0 0.25]
             c0i = calib(@(nn, c) gen_common(nn, 2, 0, c, 'info', 0, 0, sc, 0), 0.35);
             for wm = [0 1]
-                tt = load_truth(outdir, sprintf('truth_info_s%g_w%d.mat', sc, wm));
+                tt = load_truth(outdir, sprintf('truth4_info_s%g_w%d.mat', sc, wm));
                 tn = sprintf('common_info_s%g_%s', sc, ternary(wm == 0, 'memberweight', 'invJweight'));
                 jobs(end+1) = mk(tn, 200, @(nn) gen_common(nn, 2, 0, c0i, 'info', 0, 0, sc, wm), 0.5, [2 3], cn, @(g) tt.truth, [0.25 0.5], 0.1, 0.5, B, 1e9);   %#ok<AGROW>
             end
@@ -594,7 +594,7 @@ end
 
 function out = compute_truths(outdir, here)
 % pseudo-true coefficients of the misspecified model and of the two weighted estimators under informative cluster size,
-% from the estimator itself in large censored samples (200,000 clusters of two members; 100,000 clusters of sizes 2 to 6),
+% from the estimator itself in large censored samples (average over four samples of 50,000 clusters of two members, or of 25,000 clusters of sizes 2 to 6),
 % on the grid 0, 0.025, ..., 0.5.  One job per target, run in parallel.
 grid = round((0:0.025:0.5)', 10);
 jobsT = {'misspec', 0, 0; 'info', 0, 0; 'info', 0, 1; 'info', 0.25, 0; 'info', 0.25, 1};
@@ -619,9 +619,9 @@ end
 for j = 1:nT
     truth = res{j};
     if strcmp(jobsT{j, 1}, 'misspec')
-        save(fullfile(outdir, 'truth_misspec.mat'), 'truth');
+        save(fullfile(outdir, 'truth4_misspec.mat'), 'truth');
     else
-        save(fullfile(outdir, sprintf('truth_info_s%g_w%d.mat', jobsT{j, 2}, jobsT{j, 3})), 'truth');
+        save(fullfile(outdir, sprintf('truth4_info_s%g_w%d.mat', jobsT{j, 2}, jobsT{j, 3})), 'truth');
     end
 end
 out = res;
@@ -632,17 +632,22 @@ end
 function truth = one_truth(kind, s, wm, grid)
 rng(12345 + 17 * s + wm);
 if strcmp(kind, 'misspec')
-    nn = 200000;
+    nn = 50000;
     c0 = calib(@(n, c) gen_common(n, 2, 0, c, 'gauss', 0, 1, 0, 0), 0.35);
-    d = gen_common(nn, 2, 0, c0, 'gauss', 0, 1, 0, 0);
+    draw = @() gen_common(nn, 2, 0, c0, 'gauss', 0, 1, 0, 0);
 else
-    nn = 100000;
+    nn = 25000;
     c0 = calib(@(n, c) gen_common(n, 2, 0, c, 'info', 0, 0, s, 0), 0.35);
-    d = gen_common(nn, 2, 0, c0, 'info', 0, 0, s, wm);
+    draw = @() gen_common(nn, 2, 0, c0, 'info', 0, 0, s, wm);
 end
-[est, ok] = cqr_fit_path(d.Z, d.y, d.ev, d.bw, grid);
-if ok < numel(grid), warning('truth path stopped at index %d', ok); end
-truth = est;
+% the pseudo-true value is the average of the estimates in four independent samples
+K = 4;  truth = 0;
+for k = 1:K
+    d = draw();
+    [est, ok] = cqr_fit_path(d.Z, d.y, d.ev, d.bw, grid);
+    if ok < numel(grid), warning('truth path stopped at index %d (sample %d)', ok, k); end
+    truth = truth + est / K;
+end
 end
 
 function q = qtl(x, p)
