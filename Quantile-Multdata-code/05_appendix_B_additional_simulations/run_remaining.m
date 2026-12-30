@@ -70,7 +70,7 @@ scrows = {};
 cg = calib(@(nn, c) gen_grid(nn, 0.9, 1, c, 0, 0), 0.30);
 grid7 = round((0:step:0.7)', 10);  tr7 = [0.7 * z(grid7), 0.5 * ones(size(grid7))];
 for n = [100 200 400]
-    fprintf('\n=== [3 scaling] two-member design (rho_y, rho_x) = (0.9, 1), n = %d: 500 samples, B = %d for each of C, M, BS ===\n', n, B);
+    fprintf('\n=== [3 scaling] two-member design (rho_y, rho_w) = (0.9, 1), n = %d: 500 samples, B = %d for each of C, M, BS ===\n', n, B);
     res = run_chunks(sprintf('scal_n%d', n), 500, @(r) gen_rep(@(nn) gen_grid(nn, 0.9, 1, cg, 0, 0), n, grid7, B, 1, 30 + n, r), outdir, nw, @(rs) scal_show(rs, grid7, tr7, 2));
     scrows = [scrows; scal_summary(res, sprintf('grid_n%d', n), n, grid7, tr7, 2, {'Slope'}, [0.25 0.5])];   %#ok<AGROW>
     if n == 200, res200 = res; end
@@ -91,7 +91,7 @@ smrows = {};
 grid5 = round((0:step:0.5)', 10);  tr5 = [0.7 * z(grid5), 0.5 * ones(size(grid5))];
 c05 = calib(@(nn, c) gen_robust(nn, 2, 'indep', c), 0.50);
 for n = [30 50 100]
-    fprintf('\n=== [4 small] n = %d clusters of two members, 50%% censoring, (rho_y, rho_x) = (0.9, 1): 500 samples, B = %d ===\n', n, B);
+    fprintf('\n=== [4 small] n = %d clusters of two members, 50%% censoring, (rho_y, rho_w) = (0.9, 1): 500 samples, B = %d ===\n', n, B);
     res = run_chunks(sprintf('small_n%d', n), 500, @(r) gen_rep(@(nn) gen_robust(nn, 2, 'indep', c05), n, grid5, B, 0, 500 + n, r), outdir, nw, @(rs) scal_show(rs, grid5, tr5, 2));
     smrows = [smrows; scal_summary(res, sprintf('small_n%d_cens50', n), n, grid5, tr5, 2, {'Slope'}, [0.25 0.5])];   %#ok<AGROW>
     writetable(cell2table(smrows, 'VariableNames', scal_names()), fullfile(outdir, 'small_summary.csv'));
@@ -482,7 +482,7 @@ lt1 = min(D, H);  lt2 = D;
 end
 
 function d = gen_robust(n, J, scen, c0)
-% rho_y = 0.9, rho_x = 1; slope 0.5; five censoring mechanisms
+% rho_y = 0.9, rho_w = 1; slope 0.5; five censoring mechanisms
 X = repmat(randn(n, 1), 1, J);                                  % rx = 1: the covariate is shared in the cluster
 e = sqrt(0.9) * randn(n, 1) + sqrt(0.1) * randn(n, J);
 lt = 0.5 * X + 0.7 * e;

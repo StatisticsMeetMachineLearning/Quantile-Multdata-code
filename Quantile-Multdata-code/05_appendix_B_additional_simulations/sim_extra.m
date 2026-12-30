@@ -5,7 +5,7 @@ function out = sim_extra(mode, A, B, n, R, Bmult, Bboot, seed, step, outdir)
 %
 %   out = sim_extra(mode, A, B, n, R, Bmult, Bboot, seed [, step [, outdir]])
 %
-%   mode, A, B : as in sim_suite ('grid' A=rho_y B=rho_x;  'nested' A=rho, B=censoring rate;  also 'het','disc')
+%   mode, A, B : as in sim_suite ('grid' A=rho_y B=rho_w;  'nested' A=rho, B=censoring rate;  also 'het','disc')
 %                'nested_solvd' A=rho (copula correlation of death and non-fatal event), B=1 (published effects) or 0 (null: the
 %                non-fatal event has the same treatment effect as death, so the interaction is zero); see gen_solvd below
 %   n          clusters per sample, R Monte Carlo samples

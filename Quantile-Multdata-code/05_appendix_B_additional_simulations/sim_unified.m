@@ -10,7 +10,7 @@ function T = sim_unified(block, R, B, seed, outdir, planOnly)
 %
 %   block   'truth'     pseudo-true values from large censored samples (run FIRST, once; about 1 hour; needed by 'common')
 %           'main'      Section 4.2: two-member designs (grid, het, disc) and nested designs (n = 2500)
-%           'robust'    Appendix C: five censoring mechanisms, number of clusters, cluster size (rho_y = 0.9, rho_x = 1)
+%           'robust'    Appendix C: five censoring mechanisms, number of clusters, cluster size (rho_y = 0.9, rho_w = 1)
 %           'common'    Appendix C: larger clusters, constant-effect test, heavy censoring, Clayton copula,
 %                       misspecified model, informative cluster size
 %           'frailty'   Appendix C: gamma frailty (two settings) and unequal cluster sizes
@@ -381,7 +381,7 @@ lt1 = min(D, H);  lt2 = D;
 end
 
 function d = gen_robust(n, J, scen, c0)
-% rho_y = 0.9, rho_x = 1; slope 0.5; five censoring mechanisms
+% rho_y = 0.9, rho_w = 1; slope 0.5; five censoring mechanisms
 X = repmat(randn(n, 1), 1, J);                                  % rx = 1: the covariate is shared in the cluster
 e = sqrt(0.9) * randn(n, 1) + sqrt(0.1) * randn(n, J);
 lt = 0.5 * X + 0.7 * e;
