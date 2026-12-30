@@ -19,8 +19,8 @@ function T = sim_42_075d(part, R2, Rn, Bmult, seed, outdir, cfgIdx, r0, r1)
 %   outdir output folder                                                        (default 'sim42_results')
 %
 % Settings (the same designs as sim_suite.m, Section 4.2 of the manuscript):
-%   two-member, n = 200, censoring rate 30%:   rho_y x rho_w in {0, 0.6, 0.9} x {0, 0.5, 1}    (9 settings, slope 0.5)
-%                                              varying slope and rounded times, rho_w = 0.5, rho_y in {0.6, 0.9}   (4 settings)
+%   two-member, n = 200, censoring rate 30%:   rho_eps x rho_w in {0, 0.6, 0.9} x {0, 0.5, 1}    (9 settings, slope 0.5)
+%                                              varying slope and rounded times, rho_w = 0.5, rho_eps in {0.6, 0.9}   (4 settings)
 %   nested, n = 2500:   (rho, censoring) = (0.6, 50%), (0.9, 35%), (0.9, 50%), (0.9, 65%)
 % Grid 0, 0.025, ..., 0.75.  Results at tau = 0.25, 0.50 and 0.75.  The simultaneous band and the constant-effect test use tau in [0.2, 0.7]
 % as before, so that every number except the tau = 0.75 rows is comparable with the earlier run.  The estimator at a grid point does not

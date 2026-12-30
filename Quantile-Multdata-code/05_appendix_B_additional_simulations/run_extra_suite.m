@@ -3,9 +3,9 @@ function A = run_extra_suite(scale)
 %   run_extra_suite('pilot')  quick check of the code (a few minutes)
 %   run_extra_suite('final')  article scale (about 9 hours on one core; see the estimate printed at the start)
 %
-% Part 1  sample-size scaling, worst case (rho_y = 0.9, rho_w = 1), n = 100, 200, 400:
+% Part 1  sample-size scaling, worst case (rho_eps = 0.9, rho_w = 1), n = 100, 200, 400:
 %         cluster multiplier vs member-wise multiplier vs cluster bootstrap (all three variance estimators).
-% Part 2  grid step: same data, step 0.025 vs 0.01, point estimates only, for (rho_y,rho_w) = (0,0) and (0.9,1).
+% Part 2  grid step: same data, step 0.025 vs 0.01, point estimates only, for (rho_eps,rho_w) = (0,0) and (0.9,1).
 %         Tells whether the small positive bias of the slope is a Riemann-sum (grid) effect.
 % Part 3  nested design (rho = 0.9, 50% censoring, n = 2500) with the cluster bootstrap added.
 % Set USE_PAR = true below if you have the Parallel Computing Toolbox (jobs are independent).
@@ -68,7 +68,7 @@ if height(Ts) > 0
     plot(Ts.n, Ts.cov_boot, '-^', 'LineWidth', 1.5);  yline(0.95, 'k--');
     set(gca, 'XScale', 'log', 'XTick', Ts.n);  xlabel('number of clusters n');  ylabel('coverage of 95% Wald interval, \tau = 0.5');
     legend({'cluster multiplier', 'member-wise multiplier', 'cluster bootstrap', 'nominal'}, 'Location', 'best');
-    title('\rho_y = 0.9, \rho_w = 1');  box on;  grid on;
+    title('\rho_\epsilon = 0.9, \rho_w = 1');  box on;  grid on;
     save_fig(fh, fullfile(A, 'fig_scaling'));
 end
 Tp = T(T.step > 0 & isnan(T.ASE_cluster), :);

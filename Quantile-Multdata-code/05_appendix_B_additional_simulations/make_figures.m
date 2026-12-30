@@ -31,7 +31,7 @@ for i = 1:3
         bar_box(k + 0.18, S.ASE_member(r) / S.ESD(r), 0.34, colM, false);
     end
 end
-finish_ratio(1:9, lab, 'Two-member designs (\rho_y, \rho_w)');
+finish_ratio(1:9, lab, 'Two-member designs (\rho_\epsilon, \rho_w)');
 subplot(1, 2, 2);  hold on;  lab = {};
 for k = 1:size(nest, 1)
     tag = sprintf('nested_rho%g_c%g', nest(k, 1), nest(k, 2));  lab{k} = sprintf('(%g,%g)', nest(k, 1), nest(k, 2));   %#ok<AGROW>
@@ -62,7 +62,7 @@ end
 legend([h1 h2], {'cluster multiplier', 'member-wise multiplier'}, 'Location', 'northeast');
 save_pdf(fh, outDir, 'fig_solvd_power');
 
-%% Figure 6: coverage over the (rho_y, rho_w) grid
+%% Figure 6: coverage over the (rho_eps, rho_w) grid
 fh = new_fig(800, 320);  fld = {'cov_cluster', 'cov_member'};  ttl = {'Cluster multiplier', 'Member-wise multiplier'};
 M = zeros(3, 3, 2);
 for s = 1:2
@@ -80,7 +80,7 @@ for s = 1:2
         end
     end
     set(gca, 'XTick', 1:3, 'XTickLabel', {'0', '0.5', '1'}, 'YTick', 1:3, 'YTickLabel', {'0', '0.6', '0.9'});
-    xlabel('\rho_w');  ylabel('\rho_y');  title(ttl{s});
+    xlabel('\rho_w');  ylabel('\rho_\epsilon');  title(ttl{s});
 end
 save_pdf(fh, outDir, 'fig_cov_heat');
 
